@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AvaloniaApplication2"
+             x:Class="AvaloniaApplication2.InfoBlockContentView">
+    <Border Classes="info-block" Margin="0 0 0 16">
+        <Grid ColumnDefinitions="Auto, *">
+            <PathIcon Grid.Column="0" VerticalAlignment="Top" Margin="0 0 8 0" Data="{DynamicResource InfoIcon}"
+                      Foreground="{DynamicResource ButtonBackgroundBrush}"
+                      Width="20"
+                      Height="20" />
+            <StackPanel Grid.Column="1">
+                <TextBlock TextWrapping="Wrap" FontWeight="Bold"
+                           Text="{Binding HeaderText, RelativeSource={RelativeSource AncestorType=local:InfoBlockContentView}}" />
+                <TextBlock TextWrapping="Wrap"
+                           Text="{Binding BodyText, RelativeSource={RelativeSource AncestorType=local:InfoBlockContentView}}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

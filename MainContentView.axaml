@@ -1,0 +1,210 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:AvaloniaApplication2"
+             x:Class="AvaloniaApplication2.MainContentView">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto">
+        <!-- Заголовок для главного контента -->
+        <Border Classes="title-bar" Grid.Row="0" Margin="0 0 0 16">
+            <Grid ColumnDefinitions="*,Auto">
+                <!-- Область для перетаскивания -->
+                <Border Grid.Column="0" Background="Transparent"
+                        PointerPressed="TitleBar_PointerPressed">
+                    <TextBlock Text="Connect to server"
+                               Classes="header"
+                               VerticalAlignment="Center" />
+                </Border>
+                <!-- Кнопки управления окном -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Classes="empty-btn window-control" Click="CloseButton_Click"
+                            VerticalAlignment="Top">
+                        <Path Data="{DynamicResource CloseIcon}"
+                              Stretch="Uniform"
+                              Width="12"
+                              Height="12"
+                              Stroke="{DynamicResource ThemeForegroundBrush}"
+                              StrokeThickness="2"
+                              Fill="Transparent" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Логотип Axxon ONE в svg -->
+        <Border Grid.Row="1" Margin="0 0 0 16">
+            <Svg Path="/Assets/logo.svg" Width="200" Height="105" />
+        </Border>
+
+        <!-- Основной контент -->
+        <Border Grid.Row="2" Margin="0 0 0 16">
+            <Grid>
+                <!-- Прозрачный фон с обводкой -->
+                <Border Classes="content-background content-function" />
+                <!-- Функционал -->
+                <Grid RowDefinitions="Auto Auto Auto Auto *" Margin="16">
+                    <!-- Host -->
+
+                    <Grid Grid.Row="0" ColumnDefinitions="120,*, auto" RowDefinitions="Auto Auto"
+                          Margin="0 0 0 16">
+
+                        <!-- Блок Host -->
+                        <Grid x:Name="HostBlock" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" Grid.RowSpan="2"
+                              ColumnDefinitions="120,*" RowDefinitions="Auto Auto"  IsVisible="True">
+                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                       Text="Host:"
+                                       Classes="subtitle"
+                                       VerticalAlignment="Center" />
+                            <ComboBox Grid.Row="0" Grid.Column="1"
+                                      SelectedIndex="0" HorizontalAlignment="Stretch" MaxDropDownHeight="200">
+                                <ComboBoxItem>DELL-Host</ComboBoxItem>
+                                <ComboBoxItem>Host Item 2</ComboBoxItem>
+                                <ComboBoxItem>Host Item 3</ComboBoxItem>
+                                <ComboBoxItem>Host Item 4</ComboBoxItem>
+                                <ComboBoxItem>Host Item 5</ComboBoxItem>
+                                <ComboBoxItem>Host Item 6</ComboBoxItem>
+                                <ComboBoxItem>Host Item 7</ComboBoxItem>
+                                <ComboBoxItem>Host Item 8</ComboBoxItem>
+                                <ComboBoxItem>Host Item 9</ComboBoxItem>
+                            </ComboBox>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="Enter Server IP-address or hostname"
+                                       Classes="caption" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- Блок Node -->
+                        <Grid x:Name="NodeBlock" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" Grid.RowSpan="2"
+                              ColumnDefinitions="120,*" RowDefinitions="Auto Auto" IsVisible="False">
+                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                       Text="Node:"
+                                       Classes="subtitle"
+                                       VerticalAlignment="Center" />
+                            <ComboBox Grid.Row="0" Grid.Column="1"
+                                      SelectedIndex="0" HorizontalAlignment="Stretch" MaxDropDownHeight="200">
+                                <ComboBoxItem>Node-1</ComboBoxItem>
+                                <ComboBoxItem>Node Item 2</ComboBoxItem>
+                                <ComboBoxItem>Node Item 3</ComboBoxItem>
+                                <ComboBoxItem>Node Item 4</ComboBoxItem>
+                                <ComboBoxItem>Node Item 5</ComboBoxItem>
+                                <ComboBoxItem>Node Item 6</ComboBoxItem>
+                                <ComboBoxItem>Node Item 7</ComboBoxItem>
+                                <ComboBoxItem>Node Item 8</ComboBoxItem>
+                                <ComboBoxItem>Node Item 9</ComboBoxItem>
+                            </ComboBox>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="Enter Node IP-address or hostname"
+                                       Classes="caption" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- Кнопка ВНЕ блоков Host и Node -->
+                        <ToggleButton Grid.Row="0" Grid.Column="2"
+                                      x:Name="SearchToggleButton"
+                                      IsChecked="False"
+                                      Height="42"
+                                      Margin="8 0 0 0"
+                                      VerticalAlignment="Top"
+                                      Click="SearchButton_Click">
+                            <Viewbox Width="28" Height="28">
+                                <Grid>
+                                    <ProgressBar x:Name="SearchSpinner"
+                                                 IsIndeterminate="True"
+                                                 Width="24"
+                                                 Height="24"
+                                                 IsVisible="False" />
+                                    <Panel x:Name="IconsPanel">
+                                        <PathIcon Classes="nodeSearch-off"
+                                                  Foreground="{DynamicResource ThemeForegroundBrush}"
+                                                  Data="{DynamicResource NodeSearch}" />
+                                        <PathIcon Classes="nodeSearch-on"
+                                                  Data="{DynamicResource NodeSearch}"
+                                                  Foreground="{DynamicResource ThemeForegroundBrush}"
+                                                  IsVisible="False" />
+                                    </Panel>
+                                </Grid>
+                            </Viewbox>
+                        </ToggleButton>
+                    </Grid>
+                    <!-- User -->
+                    <Grid Grid.Row="1" ColumnDefinitions="120,*" RowDefinitions="Auto Auto"
+                          Margin="0 0  0 16">
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="Username:"
+                                   Classes="subtitle"
+                                   VerticalAlignment="Center" />
+
+                        <TextBox Grid.Row="0" Grid.Column="1" Watermark="Enter your name" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="Your Account Username"
+                                   Classes="caption" VerticalAlignment="Center" />
+                    </Grid>
+                    <!-- Password -->
+                    <Grid Grid.Row="2" ColumnDefinitions="120,*" RowDefinitions="Auto Auto"
+                          Margin="0 0  0 16">
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="Password:"
+                                   Classes="subtitle"
+                                   VerticalAlignment="Center" />
+                        <Grid Grid.Row="0" Grid.Column="1">
+                            <TextBox x:Name="PasswordTextBox"
+                                     PasswordChar="•"
+                                     Watermark="Enter your password" />
+                            <!-- Кнопка поверх TextBox -->
+                            <ToggleButton IsChecked="True"
+                                          Classes="emptyToggleButton"
+                                          Width="30"
+                                          Height="30"
+                                          HorizontalAlignment="Right"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,5,0"
+                                          IsCheckedChanged="TogglePasswordVisibility_Changed">
+                                <Viewbox Width="22" Height="22">
+                                    <Panel>
+                                        <PathIcon Classes="EyeClose"
+                                                  Foreground="{DynamicResource ThemeForegroundBrush}"
+                                                  Data="{StaticResource EyeClosedIcon}" />
+                                        <PathIcon Classes="EyeOpen"
+                                                  Data="{StaticResource EyeOpenIcon}"
+                                                  Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                    </Panel>
+                                </Viewbox>
+                            </ToggleButton>
+                        </Grid>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="Your Account Password"
+                                   Classes="caption" VerticalAlignment="Center" />
+                    </Grid>
+                    <Grid Grid.Row="3" ColumnDefinitions="120,*" RowDefinitions="Auto"
+                          Margin="0 0  0 16">
+                        <CheckBox Grid.Row="0" Grid.Column="1" IsChecked="True">Remember password</CheckBox>
+                    </Grid>
+                    <Grid Grid.Row="4" VerticalAlignment="Bottom" ColumnDefinitions="120,*" RowDefinitions="Auto">
+                        <Grid Grid.Row="0" Grid.Column="1">
+                            <Button Classes="subtitle button-hyperlink" Click="ProxySettings_Click">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <TextBlock Text="Proxy Settings"
+                                               Classes="subtitle"
+                                               TextDecorations="Underline" />
+                                    <PathIcon Data="{DynamicResource ArrowRight}"
+                                              Width="12"
+                                              Height="12" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+        <Border Grid.Row="3">
+            <ContentControl x:Name="MainContentControl">
+                <views:InfoBlockContentView HeaderText="Connections Tips:"
+                                            BodyText="Use server IP address or hostname, enter your username and password. Configure proxy settings if required." />
+            </ContentControl>
+        </Border>
+        <!-- Нижние кнопки -->
+        <Border Grid.Row="4">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                    <Button Content="Connect" />
+                    <Button Content="Cancel" Classes="empty-btn" Click="CloseButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

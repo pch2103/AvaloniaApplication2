@@ -1,0 +1,144 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:AvaloniaApplication2"
+             x:Class="AvaloniaApplication2.ProxySettingsView">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto">
+        <!-- Заголовок Proxy Settings -->
+        <Border Classes="title-bar" Grid.Row="0" Margin="0 0 0 16">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <!-- Кнопка назад -->
+                <Button Grid.Column="0"
+                        Classes="empty-btn window-control"
+                        Cursor="Hand"
+                        Margin="0 0 8 0"
+                        Click="BackButton_Click">
+                    <PathIcon Data="{DynamicResource ArrowLeft}"
+                              Width="16"
+                              Height="16" />
+                </Button>
+                <!-- Область для перетаскивания -->
+                <Border Grid.Column="1" Background="Transparent"
+                        PointerPressed="TitleBar_PointerPressed">
+                    <TextBlock Text="Proxy Settings"
+                               Classes="header"
+                               VerticalAlignment="Center" />
+                </Border>
+                <!-- Кнопки управления окном -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Classes="empty-btn window-control" Click="CloseButton_Click"
+                            VerticalAlignment="Top">
+                        <Path Data="{DynamicResource CloseIcon}"
+                              Stretch="Uniform"
+                              Width="12"
+                              Height="12"
+                              Stroke="{DynamicResource ThemeForegroundBrush}"
+                              StrokeThickness="2"
+                              Fill="Transparent" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Логотип в svg -->
+        <Border Grid.Row="1" Margin="0 0 0 16">
+            <Svg Path="/Assets/logo.svg" Width="200" Height="105" />
+        </Border>
+
+        <!-- Содержимое настроек прокси -->
+        <Border Grid.Row="2" Margin="0 0 0 16">
+            <Grid>
+                <!-- Прозрачный фон с обводкой -->
+                <Border Classes="content-background content-function" />
+                <Grid RowDefinitions="Auto Auto Auto Auto Auto" Margin="16">
+                    <!-- Proxy mode -->
+                    <Grid Grid.Row="0" ColumnDefinitions="120,*, auto" RowDefinitions="Auto"
+                          Margin="0 0  0 16">
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="Proxy mode:"
+                                   Classes="subtitle"
+                                   VerticalAlignment="Top" />
+                        <Grid Grid.Row="0" Grid.Column="1" RowDefinitions="Auto Auto Auto">
+                            <StackPanel Grid.Row="0" Orientation="Vertical" Margin="0 0 0 8">
+                                <RadioButton IsChecked="True"
+                                             GroupName="Proxy mode"
+                                             Content="Without proxy" />
+                                <RadioButton GroupName="Proxy mode"
+                                             Content="HTTP/HTTPS proxy" />
+                                <RadioButton GroupName="Proxy mode"
+                                             Content="Proxying through supervisor" />
+                            </StackPanel>
+                            <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0 0 0 8">
+                                <TextBox Grid.Column="0" Watermark="Proxy Address" />
+                                <TextBox Grid.Column="1" Watermark="Port" Margin="8 0 0 0" />
+                            </Grid>
+                            <CheckBox Grid.Row="2" IsChecked="True">Proxy authentication</CheckBox>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Login -->
+                    <Grid Grid.Row="1" ColumnDefinitions="120,*" RowDefinitions="Auto Auto"
+                          Margin="0 0  0 16">
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="Login:"
+                                   Classes="subtitle"
+                                   VerticalAlignment="Center" />
+
+                        <TextBox Grid.Row="0" Grid.Column="1" Watermark="Enter proxy login" />
+                        
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="Proxy Login"
+                                   Classes="caption" VerticalAlignment="Center" />
+                    </Grid>
+                    <!-- Password -->
+                    <Grid Grid.Row="2" ColumnDefinitions="120,*" RowDefinitions="Auto Auto"
+                          Margin="0 0  0 16">
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="Password:"
+                                   Classes="subtitle"
+                                   VerticalAlignment="Center" />
+                        <Grid Grid.Row="0" Grid.Column="1">
+                            <TextBox x:Name="PasswordTextBox"
+                                     PasswordChar="•"
+                                     Watermark="Enter proxy password" />
+                            <!-- Кнопка поверх TextBox -->
+                            <ToggleButton IsChecked="True"
+                                          Classes="emptyToggleButton"
+                                          Width="30"
+                                          Height="30"
+                                          HorizontalAlignment="Right"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,5,0"
+                                          IsCheckedChanged="TogglePasswordVisibility_Changed">
+                                <Viewbox Width="22" Height="22">
+                                    <Panel>
+                                        <PathIcon Classes="EyeClose"
+                                                  Foreground="{DynamicResource ThemeForegroundBrush}"
+                                                  Data="{StaticResource EyeClosedIcon}" />
+                                        <PathIcon Classes="EyeOpen"
+                                                  Data="{StaticResource EyeOpenIcon}" 
+                                                  Foreground="{DynamicResource ThemeForegroundBrush}"/>
+                                    </Panel>
+                                </Viewbox>
+                            </ToggleButton>
+                        </Grid>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="Proxy Password"
+                                   Classes="caption" VerticalAlignment="Center" />
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+        <Border Grid.Row="3">
+            <ContentControl x:Name="MainContentControl">
+                <views:InfoBlockContentView HeaderText="Please check proxy settings:" BodyText="Please, check the settings of your proxy server (used for public connection)."/>
+            </ContentControl>
+        </Border>
+        <Border Grid.Row="4">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4">
+                    <Button Content="Apply" Click="ApplyButton_Click" />
+                    <Button Content="Cancel" Classes="empty-btn" Click="BackButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

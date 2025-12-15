@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="InfoBlockContentView.axaml" value="AvaloniaApplication2.csproj" />
+        <entry key="MainContentView.axaml" value="AvaloniaApplication2.csproj" />
+        <entry key="MainWindow.axaml" value="AvaloniaApplication2.csproj" />
+        <entry key="PasswordBoxWithEye.axaml" value="AvaloniaApplication2.csproj" />
+        <entry key="ProxySettingsView.axaml" value="AvaloniaApplication2.csproj" />
+        <entry key="Styles/CustomDarkTheme.axaml" value="AvaloniaApplication2.csproj" />
+        <entry key="Styles/WindowStyles.axaml" value="AvaloniaApplication2.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

@@ -1,0 +1,171 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Стиль для основного окна с размытым фоном -->
+    <Style Selector="Window.blur-window">
+        <Setter Property="TransparencyLevelHint" Value="AcrylicBlur" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
+        <Setter Property="ExtendClientAreaChromeHints" Value="NoChrome" />
+        <Setter Property="WindowStartupLocation" Value="CenterScreen" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="SystemDecorations" Value="None" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{DynamicResource DefaultFontFamily}" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <!-- Стиль для фона приложения -->
+    <Style Selector="Border.main-window-background">
+        <Setter Property="Background" Value="{DynamicResource ThemeBackgroundBrush-80}" />
+    </Style>
+    <Style Selector="Border.content-background">
+        <Setter Property="Background" Value="{DynamicResource ThemeBackgroundBrush-40}" />
+    </Style>
+
+    <!-- Дополнительный стиль для содержимого поверх размытого фона -->
+    <Style Selector="Border.content-overlay">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Margin" Value="16" />
+    </Style>
+
+    <!-- Стиль для блока функционала -->
+    <Style Selector="Border.content-function">
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemeForegroundBrush-10}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    
+    <Style Selector="Border.info-block">
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonBackgroundBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush-20}" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="Height" Value="90" />
+    </Style>
+
+    <!-- Стиль для ComboBox - переопределение в файле стиле темы-->
+
+    <!-- Стили для текста-->
+    <Style Selector="TextBlock.header">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.subtitle">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.subtitle-2">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush-80}" />
+    </Style>
+    <!-- Стиль для панели заголовка -->
+    <Style Selector="Border.title-bar">
+        <Setter Property="Height" Value="36" />
+    </Style>
+
+    <!-- Стили состояний незакрашенных кнопок -->
+    <Style Selector="Button.empty-btn">
+        <Setter Property="Background" Value="{DynamicResource EmptyButtonBackgroundBrush}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="12 8" />
+        <Setter Property="BorderBrush" Value="{DynamicResource EmptyButtonBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.empty-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource EmptyButtonHoverBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource EmptyButtonHoverBorderBrush}" />
+    </Style>
+    <Style Selector="Button.empty-btn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource EmptyButtonPressedBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource EmptyButtonPressedBorderBrush}" />
+    </Style>
+
+    <!-- Стиль для кнопок управления окном -->
+    <Style Selector="Button.window-control">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="CornerRadius" Value="16" />
+    </Style>
+
+    <!-- Стиль для гиперссылки -->
+    <Style Selector="Button.button-hyperlink">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="TextBlock.TextDecorations" Value="Underline" />
+    </Style>
+
+    <Style Selector="Button.button-hyperlink:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="TextBlock.TextDecorations" Value="Underline" />
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkHoverBackgroundBrush}" />
+    </Style>
+
+    <Style Selector="Button.button-hyperlink > StackPanel > TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkBackgroundBrush}" />
+    </Style>
+    <Style Selector="Button.button-hyperlink > StackPanel > PathIcon">
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkBackgroundBrush}" />
+    </Style>
+
+    <Style Selector="Button.button-hyperlink > StackPanel > TextBlock:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkHoverBackgroundBrush}" />
+    </Style>
+    <Style Selector="Button.button-hyperlink > StackPanel > PathIcon:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkHoverBackgroundBrush}" />
+    </Style>
+
+    <Style
+        Selector="Button.button-hyperlink > StackPanel > TextBlock:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkPressedBackgroundBrush}" />
+    </Style>
+    <Style
+        Selector="Button.button-hyperlink > StackPanel > PathIcon:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkPressedBackgroundBrush}" />
+    </Style>
+    
+    <!-- Стиль для кнопки глаза в поле пароля -->
+    <Style Selector="ToggleButton PathIcon.EyeOpen">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ToggleButton:checked PathIcon.EyeOpen">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="ToggleButton PathIcon.EyeClose">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="ToggleButton:checked PathIcon.EyeClose">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    
+    <!-- Стиль для кнопки поиска ноды -->
+    <Style Selector="ToggleButton PathIcon.nodeSearch-on">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ToggleButton:checked PathIcon.nodeSearch-on">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="ToggleButton PathIcon.nodeSearch-off">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="ToggleButton:checked PathIcon.nodeSearch-off">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+
+</Styles>
